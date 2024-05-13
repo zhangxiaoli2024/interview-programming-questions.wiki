@@ -32,3 +32,68 @@
 
 说明：反转后的字符串中不能存在前导空格和尾随空格。
 
+
+示例代码：
+```
+
+// 去除字符串中多余空格
+void func(char* str) {
+    // i用来寻找符合要求的字符
+    // j用来修改
+    // 最后再加上'\0'
+    int i = 0;
+    int j = 0;
+    while (str[i] == ' ') {
+        i++;
+    }
+    for (i; str[i] != '\0'; i++) {
+        if (str[i] == ' ' && (str[i + 1] == ' ' || str[i + 1] == '\0')) {
+            continue;
+        }
+        str[j++] = str[i];
+    }
+    str[j] = '\0';
+}
+// 反转整个字符串
+void reverse(char* str) {
+    int len = strlen(str);
+    int i = 0;
+    int j = len - 1;
+    while (i < j) {
+        char temp = str[i];
+        str[i++] = str[j];
+        str[j--] = temp;
+    }
+}
+// 反转字符串中的每一个单词
+void reverseWord(char* str) {
+    int len = strlen(str);
+    int begin = 0;
+    for (int i = 0; i <= len; i++) {
+        if (str[i] == ' ' || str[i] == '\0') {
+            int end = i - 1;
+            while (begin < end) {
+                char temp = str[begin];
+                str[begin++] = str[end];
+                str[end--] = temp;
+            }
+            begin = i + 1;
+        }
+    }
+}
+
+char* reverseWords(char* s) {
+    func(s);
+    reverse(s);
+    reverseWord(s);
+    return s;
+}
+
+/*
+int main() {
+    char str[100] = " hello world! ";
+    reverseWords(str);
+}
+*/
+```
+
