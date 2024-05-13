@@ -30,6 +30,7 @@
 
 示例代码：
 ```
+#C语言
 void sortColors(int* nums, int numsSize) {
     int a = 0, b = 0, c = 0, i;
     for (i = 0; i < numsSize; i++) {
