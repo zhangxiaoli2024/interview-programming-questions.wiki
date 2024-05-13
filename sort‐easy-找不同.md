@@ -48,6 +48,7 @@
 
 示例代码：
 ```
+#C++
 class Solution {
 public:
     char findTheDifference(string s, string t) {
