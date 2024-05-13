@@ -30,4 +30,29 @@
 输出：12
 
 说明： 偷窃 1 号房屋 (金额 = 2), 偷窃 3 号房屋 (金额 = 9)，接着偷窃 5 号房屋 (金额 = 1)。
-     偷窃到的最高金额 = 2 + 9 + 1 = 12 。
+     偷窃到的最高金额 = 2 + 9 + 1 = 12。
+
+
+**示例代码**：
+```
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        return dpRob(nums.size(), nums);
+    }
+
+    int dpRob(int n, vector<int>& nums) {
+        if (n == 1) {
+            return nums[n - 1];
+        }
+
+        if (n == 2) {
+            return std::max(nums[n - 1], nums[n - 2]);
+        }
+
+        int robThis = dpRob(n - 2, nums) + nums[n - 1];
+        int notRobThis = dpRob(n - 1, nums);
+        return std::max(robThis, notRobThis);
+    }
+};
+```
