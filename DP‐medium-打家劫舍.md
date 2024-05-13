@@ -35,6 +35,7 @@
 
 **示例代码**：
 ```
+#c++
 class Solution {
 public:
     int rob(vector<int>& nums) {
