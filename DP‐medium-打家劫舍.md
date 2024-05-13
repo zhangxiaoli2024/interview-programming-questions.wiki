@@ -35,7 +35,35 @@
 
 **示例代码**：
 ```
-#c++
+#C
+int rob(int* nums, int numsSize) {
+    return dpRob(numsSize, nums);
+}
+
+int dpRob(int n, int* nums) {
+    if (n == 1) {
+        return nums[n - 1];
+    }
+
+    if (n == 2) {
+        return max(nums[n - 1], nums[n - 2]);
+    }
+
+    int robThis = dpRob(n - 2, nums) + nums[n - 1];
+    int notRobThis = dpRob(n - 1, nums);
+    return max(robThis, notRobThis);
+}
+
+int max(int a, int b) {
+    if (a >= b) {
+        return a;
+    }
+
+    return b;
+}
+```
+```
+#C++
 class Solution {
 public:
     int rob(vector<int>& nums) {
